@@ -78,7 +78,8 @@ def correr(pasta: str, caminho_bd: str) -> dict:
 def esquecer_ficheiro(nome: str, conn: sqlite3.Connection) -> None:
     """Retira um ficheiro de ficheiros_processados, para voltar a ser processado na próxima execução."""
     # EXTENSÃO: dentro de with conn:, DELETE FROM ficheiros_processados WHERE nome = ?
-    raise NotImplementedError("Extensão por fazer")
+    with conn:
+        conn.execute("DELETE FROM ficheiros_processados WHERE nome = ?", (nome,))
 
 
 def main(argv: list[str] | None = None) -> int:
